@@ -1,0 +1,9 @@
+{
+  "name": "kirana-mitra",
+  "private": true,
+  "scripts": {
+    "dev": "node dev.js",
+    "test": "npm test --prefix server",
+    "db": "docker compose up -d"
+  }
+}

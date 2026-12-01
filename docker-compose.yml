@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: kirana
+      POSTGRES_PASSWORD: kirana
+      POSTGRES_DB: kirana
+    ports:
+      - "55432:5432"
+    volumes:
+      - kirana-pg15:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kirana -d kirana"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: ./server/.env
+        required: false
+    environment:
+      PORT: "3000"
+      DATABASE_URL: postgres://kirana:kirana@db:5432/kirana
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: kirana
+      DB_PASSWORD: kirana
+      DB_NAME: kirana
+
+volumes:
+  kirana-pg15:
