@@ -22,3 +22,6 @@ Voice input uses the browser's speech recognition (Chrome on Android works best,
 - रमेश का कितना बाकी है
 
 A question only answers. It does not open a save button.
+
+## For demo please view YouTube video:
+[KiranaMitra](https://youtu.be/n892jfQNoM8)
